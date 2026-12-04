@@ -131,8 +131,25 @@ def binary_cross_entropy(y_true: np.ndarray, y_prob: np.ndarray, w: np.ndarray, 
     BCE = -np.mean(y_true * np.log(y_prob) + (1 - y_true) * np.log(1 - y_prob))
     return BCE + (l2_lambda/2) * np.sum(w**2)
 
-# Step 16 - logistic_gradients (not yet solved)
-# TODO: implement
+# Step 16 - logistic_gradients
+def logistic_gradients(X: np.ndarray, y_true: np.ndarray, y_prob: np.ndarray, w: np.ndarray, l2_lambda: float) -> tuple:
+    """Compute gradients of BCE+L2 w.r.t. weights and bias for one full batch.
+
+    Args:
+        X: Feature matrix of shape (N, D).
+        y_true: Binary labels of shape (N,).
+        y_prob: Predicted probabilities of shape (N,).
+        w: Weight vector of shape (D,).
+        l2_lambda: L2 regularization strength.
+
+    Returns:
+        Tuple (dw, db) with dw shape (D,) and db a float.
+    """
+    # TODO: Compute gradients of BCE+L2 w.r.t. weights and bias for one full batch.
+    r = y_prob - y_true
+    dw = (1/X.shape[0]) * X.T @ r + l2_lambda * w 
+    db = np.mean(r)
+    return dw, db
 
 # Step 17 - initialize_logistic_params (not yet solved)
 # TODO: implement
