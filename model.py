@@ -77,8 +77,14 @@ def tokens_to_bow(tokens: list, vocab: dict) -> np.ndarray:
             ans[vocab[token]] += 1
     return ans
 
-# Step 8 - corpus_to_bow_matrix (not yet solved)
-# TODO: implement
+# Step 8 - corpus_to_bow_matrix
+def corpus_to_bow_matrix(tokenized_docs: list, vocab: dict) -> np.ndarray:
+    # TODO: Stack per-document BoW vectors into a 2-D count matrix for a whole corpus.
+    n_text, V = len(tokenized_docs), len(vocab)
+    ans = np.zeros((n_text, V), dtype=float)
+    for i in range (n_text):
+        ans[i] = tokens_to_bow(tokenized_docs[i], vocab)
+    return ans
 
 # Step 9 - compute_document_frequencies (not yet solved)
 # TODO: implement
