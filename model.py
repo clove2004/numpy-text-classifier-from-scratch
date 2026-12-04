@@ -190,8 +190,20 @@ def predict_labels(proba: np.ndarray, threshold: float = 0.5) -> np.ndarray:
     # TODO: Convert probabilities to hard binary labels via the threshold...
     return np.where(proba >= threshold, 1, 0)
 
-# Step 21 - confusion_counts (not yet solved)
-# TODO: implement
+# Step 21 - confusion_counts
+def confusion_counts(y_true: np.ndarray, y_pred: np.ndarray) -> tuple:
+    # TODO: Return the four confusion-matrix counts (tp, fp, tn, fn) as Python ints
+    TP, FP, TN, FN = 0,0,0,0
+    for i in range (y_true.shape[0]):
+        if y_pred[i] == 1 and y_true[i] == 1:
+            TP += 1
+        elif y_pred[i] == 1 and y_true[i] == 0:
+            FP += 1
+        elif y_pred[i] == 0 and y_true[i] == 0:
+            TN += 1
+        else:
+            FN += 1
+    return TP, FP, TN, FN
 
 # Step 22 - metrics_from_counts (not yet solved)
 # TODO: implement
