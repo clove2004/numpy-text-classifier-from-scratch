@@ -68,6 +68,7 @@ def build_vocabulary(word_counts: dict, max_size: int) -> dict:
     return dic
 
 # Step 7 - tokens_to_bow
+import numpy as np
 def tokens_to_bow(tokens: list, vocab: dict) -> np.ndarray:
     # TODO: Convert one document's token list into a bag-of-words count vector...
     V = len(vocab)
@@ -205,8 +206,19 @@ def confusion_counts(y_true: np.ndarray, y_pred: np.ndarray) -> tuple:
             FN += 1
     return TP, FP, TN, FN
 
-# Step 22 - metrics_from_counts (not yet solved)
-# TODO: implement
+# Step 22 - metrics_from_counts
+def metrics_from_counts(tp: int, fp: int, tn: int, fn: int) -> dict:
+    # TODO: Derive precision, recall, F1, and accuracy from confusion counts...
+    precision, recall, f1, acc = 0.0,0.0,0.0,0.0
+    if (tp + fp) != 0:
+        precision = tp/(tp + fp)
+    if (tp + fn) != 0:
+        recall = tp/(tp + fn)
+    if (precision + recall) != 0:
+        f1 = 2*precision*recall/(precision + recall)
+    if (tp + fp + tn + fn) != 0:
+        acc = (tp + tn)/(tp + fp + tn + fn)
+    return {'precision': precision, 'recall': recall, 'f1': f1, 'accuracy': acc}
 
 # Step 23 - tune_decision_threshold (not yet solved)
 # TODO: implement
