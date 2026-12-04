@@ -125,8 +125,11 @@ def logistic_predict_proba(X: np.ndarray, w: np.ndarray, b: float) -> np.ndarray
     p = sigmoid(X @ w + b)
     return p
 
-# Step 15 - binary_cross_entropy (not yet solved)
-# TODO: implement
+# Step 15 - binary_cross_entropy
+def binary_cross_entropy(y_true: np.ndarray, y_prob: np.ndarray, w: np.ndarray, l2_lambda: float) -> float:
+    # TODO: Compute mean binary cross-entropy plus L2 penalty on the weights.
+    BCE = -np.mean(y_true * np.log(y_prob) + (1 - y_true) * np.log(1 - y_prob))
+    return BCE + (l2_lambda/2) * np.sum(w**2)
 
 # Step 16 - logistic_gradients (not yet solved)
 # TODO: implement
