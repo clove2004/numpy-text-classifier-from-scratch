@@ -235,8 +235,18 @@ def tune_decision_threshold(y_true: np.ndarray, proba: np.ndarray, thresholds: n
             best_threshold = threshold
     return best_threshold, best_f1
 
-# Step 24 - evaluate_predictions (not yet solved)
-# TODO: implement
+# Step 24 - evaluate_predictions
+def evaluate_predictions(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
+    # TODO: Bundle confusion counts and classification metrics into one report dict
+    TP, FP, TN, FN = confusion_counts(y_true, y_pred)
+    m = metrics_from_counts(TP, FP, TN, FN)
+    return {
+        'tp': TP,
+        'fp': FP,
+        'tn': TN,
+        'fn': FN,
+        'precision': m['precision'], 'recall': m['recall'], 'f1': m['f1'], 'accuracy': m['accuracy']
+    }
 
 # Step 25 - vectorize_texts (not yet solved)
 # TODO: implement
