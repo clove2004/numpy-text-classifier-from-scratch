@@ -86,8 +86,15 @@ def corpus_to_bow_matrix(tokenized_docs: list, vocab: dict) -> np.ndarray:
         ans[i] = tokens_to_bow(tokenized_docs[i], vocab)
     return ans
 
-# Step 9 - compute_document_frequencies (not yet solved)
-# TODO: implement
+# Step 9 - compute_document_frequencies
+def compute_document_frequencies(bow_matrix: np.ndarray) -> np.ndarray:
+    # TODO: Count docs where each term appears at least once (df, shape (V,))
+    V = bow_matrix.shape[1]
+    ans = np.zeros(V, dtype=int)
+    for i in range (bow_matrix.shape[0]):
+        c = np.where(bow_matrix[i] > 0, 1, 0)
+        ans += c 
+    return ans
 
 # Step 10 - compute_idf (not yet solved)
 # TODO: implement
