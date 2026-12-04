@@ -220,8 +220,20 @@ def metrics_from_counts(tp: int, fp: int, tn: int, fn: int) -> dict:
         acc = (tp + tn)/(tp + fp + tn + fn)
     return {'precision': precision, 'recall': recall, 'f1': f1, 'accuracy': acc}
 
-# Step 23 - tune_decision_threshold (not yet solved)
-# TODO: implement
+# Step 23 - tune_decision_threshold
+def tune_decision_threshold(y_true: np.ndarray, proba: np.ndarray, thresholds: np.ndarray = None) -> tuple:
+    # TODO: Find the decision threshold that maximizes F1 on validation data.
+    if thresholds is None:
+        thresholds = np.linspace(0.0, 1.0, 101)
+    best_threshold, best_f1 = -1, -np.inf
+    for threshold in thresholds:
+        y_pred = predict_labels(proba, threshold)
+        TP, FP, TN, FN = confusion_counts(y_true, y_pred)
+        f1 = metrics_from_counts(TP, FP, TN, FN)['f1']
+        if best_f1 < f1:
+            best_f1 = f1
+            best_threshold = threshold
+    return best_threshold, best_f1
 
 # Step 24 - evaluate_predictions (not yet solved)
 # TODO: implement
