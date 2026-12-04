@@ -248,8 +248,11 @@ def evaluate_predictions(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
         'precision': m['precision'], 'recall': m['recall'], 'f1': m['f1'], 'accuracy': m['accuracy']
     }
 
-# Step 25 - vectorize_texts (not yet solved)
-# TODO: implement
+# Step 25 - vectorize_texts
+def vectorize_texts(texts: list, vocab: dict, idf: np.ndarray) -> np.ndarray:
+    # TODO: Clean, tokenize, BoW, and TF-IDF transform a list of raw strings.
+    bow_matrix = corpus_to_bow_matrix(tokenize_corpus(texts), vocab)
+    return transform_tfidf(bow_matrix, idf)
 
 # Step 26 - predict_text (not yet solved)
 # TODO: implement
